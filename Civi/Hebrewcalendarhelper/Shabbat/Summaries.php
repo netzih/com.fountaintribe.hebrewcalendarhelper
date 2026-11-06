@@ -6,6 +6,9 @@ namespace Civi\Hebrewcalendarhelper\Shabbat;
  * Summaries of each week's Torah reading, for the {shabbat.parsha_summary*} tokens. The text is
  * in the extension's parsha/ folder, one Markdown file per book, plus the Yom Tov readings and
  * the special Shabbatot. The format is explained at the top of parsha/1-genesis.md.
+ *
+ * The text uses Sephardic spellings. With Ashkenazi transliteration, the words listed in
+ * parsha/ashkenazi.txt are respelled (Shabbat => Shabbos).
  */
 class Summaries {
 
@@ -16,14 +19,22 @@ class Summaries {
   private static ?array $entries = NULL;
 
   /**
+   * @var array|null
+   *   Sephardic => Ashkenazi spellings, once loaded.
+   */
+  private static ?array $ashkenazi = NULL;
+
+  /**
    * The summary for a week from Calendar::current(): its portions (both parts of a double
    * portion), followed by any special Shabbat.
    *
    * @return array|null
    *   ['reading' => 'Exodus 35:1–38:20', 'short' => '...', 'paragraphs' => ['...', ...]], or
    *   NULL when there is no summary for that Shabbat.
+   * @param string $style
+   *   The transliteration setting: 'a' for Ashkenazi spellings; otherwise Sephardic.
    */
-  public static function forWeek(?array $week): ?array {
+  public static function forWeek(?array $week, string $style = 's'): ?array {
     $parts = [];
     foreach ($week['portions'] ?? [] as $portion) {
       $parts = array_merge($parts, self::find($portion));
@@ -38,11 +49,41 @@ class Summaries {
       return NULL;
     }
     $all = array_merge($parts, $special);
+    $spell = $style === 'a'
+      ? fn(string $text) => self::respell($text, self::ashkenazi())
+      : fn(string $text) => $text;
     return [
       'reading' => implode('; ', array_filter(array_column($parts, 'reading'))),
-      'short' => implode(' ', array_filter(array_column($all, 'short'))),
-      'paragraphs' => array_merge(...array_column($all, 'paragraphs')),
+      'short' => $spell(implode(' ', array_filter(array_column($all, 'short')))),
+      'paragraphs' => array_map($spell, array_merge(...array_column($all, 'paragraphs'))),
     ];
+  }
+
+  /**
+   * Replaces whole words and phrases in $text, longest first.
+   *
+   * @param array $spellings
+   *   From => to.
+   */
+  public static function respell(string $text, array $spellings): string {
+    if (!$spellings) {
+      return $text;
+    }
+    $from = array_keys($spellings);
+    usort($from, fn($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+    $pattern = '/(?<![\p{L}\p{N}])(?:' . implode('|', array_map(fn($f) => preg_quote($f, '/'), $from)) . ')(?![\p{L}\p{N}])/u';
+    return preg_replace_callback($pattern, fn($m) => $spellings[$m[0]], $text);
+  }
+
+  /**
+   * The Sephardic => Ashkenazi spellings in parsha/ashkenazi.txt.
+   */
+  public static function ashkenazi(): array {
+    if (self::$ashkenazi === NULL) {
+      $lines = preg_grep('/^\s*#/', file(self::directory() . '/ashkenazi.txt') ?: [], PREG_GREP_INVERT);
+      self::$ashkenazi = Calendar::parseOverrides(implode("\n", $lines));
+    }
+    return self::$ashkenazi;
   }
 
   /**
@@ -155,6 +196,7 @@ class Summaries {
    */
   public static function reset(): void {
     self::$entries = NULL;
+    self::$ashkenazi = NULL;
   }
 
 }

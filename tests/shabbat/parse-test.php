@@ -206,6 +206,25 @@ namespace {
   check('summary: holiday reading names', array_map([Calendar::class, 'holidayReading'], ["Sukkot IV (CH''M)", 'Pesach III (CH’’M)', 'Rosh Hashana 5788', 'Pesach VII', NULL]), ['Sukkot Chol HaMoed', 'Pesach Chol HaMoed', 'Rosh Hashana', 'Pesach VII', NULL]);
   check('summary: none without a week', Tokens::values(NULL)['parsha_summary'], '');
 
+  // Ashkenazi spellings.
+  $ashkenazi = Summaries::ashkenazi();
+  check('Ashkenazi: list loaded', [count($ashkenazi) > 20, $ashkenazi['Shabbat'], $ashkenazi['Vezot Haberachah']], [TRUE, 'Shabbos', 'Vezos Haberachah']);
+  check('Ashkenazi: whole words, longest first, possessives', Summaries::respell("Shabbat's Shabbatot; Shabbath; Simchat Torah, Ki Tisa. mitzvot", $ashkenazi), "Shabbos's Shabbosos; Shabbath; Simchas Torah, Ki Sisa. mitzvos");
+  $all = '';
+  foreach (Summaries::entries() as $entry) {
+    $all .= $entry['short'] . "\n" . implode("\n", $entry['paragraphs']) . "\n";
+  }
+  check('Ashkenazi: every listed word is in the summaries', array_values(array_filter(array_keys($ashkenazi), fn($from) => Summaries::respell($all, [$from => '']) === $all)), []);
+  $converted = Summaries::respell($all, $ashkenazi);
+  check('Ashkenazi: nothing left to convert', Summaries::respell($converted, $ashkenazi) === $converted && !preg_match('/\b(Shabbat|Sukkot|Shavuot|mitzvot)\b/', $converted), TRUE);
+  check('Ashkenazi: Simchat Torah week', Summaries::forWeek($shmini, 'a')['paragraphs'][0], strtr(Summaries::entry('Vezot Haberakhah')['paragraphs'][0], ['Vezot Haberachah' => 'Vezos Haberachah', 'Simchat' => 'Simchas']));
+  check('Ashkenazi: special Shabbat short', str_ends_with(Summaries::forWeek($shekalim, 'a')['short'], strtr($short('Shabbat Shekalim'), ['Shabbat' => 'Shabbos'])), TRUE);
+  check('Ashkenazi: verses unchanged; Sephardic and Hebrew settings unchanged', [Summaries::forWeek($shekalim, 'a')['reading'], Summaries::forWeek($shekalim, 'h'), Summaries::forWeek($shekalim)], [Summaries::forWeek($shekalim)['reading'], Summaries::forWeek($shekalim), Summaries::forWeek($shekalim, 's')]);
+  Civi::$settings['hebrewcalendarhelper_shabbat_language'] = 'a';
+  check('Ashkenazi: tokens follow the setting', str_contains(Tokens::values($shekalim)['parsha_summary_short'], 'Shabbos Shekalim'), TRUE);
+  unset(Civi::$settings['hebrewcalendarhelper_shabbat_language']);
+  check('Sephardic: tokens follow the setting', str_contains(Tokens::values($shekalim)['parsha_summary_short'], 'Shabbat Shekalim'), TRUE);
+
   $parsed = Summaries::parse("<!--\n## Not this\n-->\nignored\n## One\nReading: Genesis 1:1\nShort: In short.\n\nFirst\nline.\n\n\nSecond.\n## Two\nOnly.");
   check('summary: file format', $parsed, [
     ['name' => 'One', 'reading' => 'Genesis 1:1', 'short' => 'In short.', 'paragraphs' => ['First line.', 'Second.']],

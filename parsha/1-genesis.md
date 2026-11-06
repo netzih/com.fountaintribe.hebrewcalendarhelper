@@ -4,7 +4,9 @@ Parshah summaries for the {shabbat.parsha_summary} tokens.
 Each "## " heading is the portion's name as Hebcal gives it (English, Sephardic spelling).
 Under it: "Reading:" the verses, "Short:" a one- or two-sentence version, then a blank line and
 the summary, one paragraph per blank-line-separated block. Write "G-d" as G‑d (non-breaking
-hyphen, U+2011), as it is written here.
+hyphen, U+2011), as it is written here. Spell Hebrew words the Sephardic way (Shabbat, Sukkot);
+for sites set to Ashkenazi transliteration they are respelled from the list in ashkenazi.txt,
+so add any new word with a soft tav there.
 -->
 
 ## Bereshit

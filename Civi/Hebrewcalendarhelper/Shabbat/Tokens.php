@@ -78,7 +78,7 @@ class Tokens implements EventSubscriberInterface {
     $week = Calendar::current();
     $values = self::values($week);
     $scheduleHtml = self::scheduleHtml($week);
-    $summaryHtml = Summaries::html(Summaries::forWeek($week));
+    $summaryHtml = Summaries::html(self::summary($week));
     foreach ($e->getRows() as $row) {
       $row->format('text/plain');
       foreach ($values as $field => $value) {
@@ -100,7 +100,7 @@ class Tokens implements EventSubscriberInterface {
       'parsha' => (string) ($week['parsha'] ?? ''),
       'holiday' => (string) ($week['holiday'] ?? ''),
     ];
-    $summary = Summaries::forWeek($week);
+    $summary = self::summary($week);
     $values['parsha_reading'] = $summary['reading'] ?? '';
     $values['parsha_summary_short'] = $summary['short'] ?? '';
     $values['parsha_summary'] = implode("\n\n", $summary['paragraphs'] ?? []);
@@ -194,6 +194,13 @@ class Tokens implements EventSubscriberInterface {
         . ($line['time'] === '' ? '' : ', ' . $h($line['time'])) . '</div>';
     }
     return '<div class="shabbat-schedule">' . $html . '</div>';
+  }
+
+  /**
+   * The week's Parshah summary, spelled to match the transliteration setting.
+   */
+  public static function summary(?array $week): ?array {
+    return Summaries::forWeek($week, (string) (\Civi::settings()->get('hebrewcalendarhelper_shabbat_language') ?: 's'));
   }
 
   /**
