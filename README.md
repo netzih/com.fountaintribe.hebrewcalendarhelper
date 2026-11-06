@@ -36,9 +36,14 @@ These cover the coming Shabbat, and any Yom Tov during the week or joined to Sha
 | `{shabbat.candle_lighting}` / `_date` / `_time` | Friday, Oct 9, 6:22 pm |
 | `{shabbat.ends}` / `_date` / `_time` | Saturday, Oct 10, 7:18 pm |
 | `{shabbat.parsha}` | Bereishit; on a holiday Shabbat with no weekly portion, the day's name, such as "Shabbat Chol HaMoed Pesach", "Sukkot (1st day)" or "Rosh Hashana (1st day)" (rename with Custom spellings) |
+| `{shabbat.parsha_summary_short}` | That Shabbat's Torah reading in a sentence or two |
+| `{shabbat.parsha_summary}` | The reading summarized in a few paragraphs, as a block that takes on the surrounding style |
+| `{shabbat.parsha_reading}` | Genesis 1:1–6:8 |
 | `{shabbat.holiday}` | Pesach (blank in an ordinary week) |
 | `{shabbat.location}` | Richmond |
 | `{shabbat.time1}` … `{shabbat.time5}`, each with `_label`, `_date`, `_time` | The lines of the schedule, for your own layout |
+
+The Torah portion summaries cover every weekly portion, the Yom Tov and Chol HaMoed readings that can fall on Shabbat, and Shabbat Shekalim, Zachor, Parah and HaChodesh, which are added after the week's portion. In the week of Simchat Torah, the summary is of Vezot Haberakhah, read that day: in place of the Yom Tov reading when Shabbat is Shmini Atzeret, or before Bereshit when Simchat Torah is earlier in the week. A double portion, such as Vayakhel-Pekudei, gives both parts. The summaries are in English whatever the parsha transliteration. They are kept in the extension's `parsha/` folder, one Markdown file per book, and the format is explained at the top of `parsha/1-genesis.md`.
 
 Pesach 2027, sent on the Monday:
 

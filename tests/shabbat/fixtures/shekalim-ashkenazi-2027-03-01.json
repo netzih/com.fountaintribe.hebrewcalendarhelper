@@ -1,0 +1,60 @@
+{
+ "title": "Hebcal Richmond March 2027",
+ "date": "2026-11-06T18:49:12.432Z",
+ "version": "6.14.7-4.2.3",
+ "location": {
+  "title": "Richmond, Virginia, USA",
+  "city": "Richmond",
+  "tzid": "America/New_York",
+  "latitude": 37.55376,
+  "longitude": -77.46026,
+  "cc": "US",
+  "country": "United States",
+  "elevation": 68,
+  "admin1": "Virginia",
+  "asciiname": "Richmond",
+  "geo": "geoname",
+  "geonameid": 4781708
+ },
+ "range": {
+  "start": "2027-03-05",
+  "end": "2027-03-06"
+ },
+ "items": [
+  {
+   "title": "Candle lighting: 5:49pm",
+   "date": "2027-03-05T17:49:00-05:00",
+   "category": "candles",
+   "title_orig": "Candle lighting",
+   "hebrew": "\u05d4\u05d3\u05dc\u05e7\u05ea \u05e0\u05e8\u05d5\u05ea",
+   "memo": "Parshas Vayakhel"
+  },
+  {
+   "title": "Parshas Vayakhel",
+   "date": "2027-03-06",
+   "hdate": "27 Adar I 5787",
+   "category": "parashat",
+   "title_orig": "Parashat Vayakhel",
+   "hebrew": "\u05e4\u05e8\u05e9\u05ea \u05d5\u05d9\u05e7\u05d4\u05dc",
+   "link": "https://hebcal.com/s/5787/22?us=js&um=api"
+  },
+  {
+   "title": "Shabbos Shekalim",
+   "date": "2027-03-06",
+   "hdate": "27 Adar I 5787",
+   "category": "holiday",
+   "subcat": "shabbat",
+   "title_orig": "Shabbat Shekalim",
+   "hebrew": "\u05e9\u05d1\u05ea \u05e9\u05e7\u05dc\u05d9\u05dd",
+   "link": "https://hebcal.com/h/shabbat-shekalim-2027?us=js&um=api",
+   "memo": "Shabbat before Rosh Chodesh Adar. Read in preparation for Purim"
+  },
+  {
+   "title": "Havdalah: 6:47pm",
+   "date": "2027-03-06T18:47:00-05:00",
+   "category": "havdalah",
+   "title_orig": "Havdalah",
+   "hebrew": "\u05d4\u05d1\u05d3\u05dc\u05d4"
+  }
+ ]
+}

@@ -41,8 +41,10 @@ namespace Symfony\Component\EventDispatcher {
 namespace {
   require_once dirname(__DIR__, 2) . '/Civi/Hebrewcalendarhelper/Shabbat/Calendar.php';
   require_once dirname(__DIR__, 2) . '/Civi/Hebrewcalendarhelper/Shabbat/Tokens.php';
+  require_once dirname(__DIR__, 2) . '/Civi/Hebrewcalendarhelper/Shabbat/Summaries.php';
 
   use Civi\Hebrewcalendarhelper\Shabbat\Calendar;
+  use Civi\Hebrewcalendarhelper\Shabbat\Summaries;
   use Civi\Hebrewcalendarhelper\Shabbat\Tokens;
 
   $failures = 0;
@@ -162,6 +164,55 @@ namespace {
   check('parsha link: dates not linked', substr_count(Tokens::scheduleHtml($pesach), '<a '), 1);
   unset(Civi::$settings['hebrewcalendarhelper_shabbat_parsha_link']);
   check('parsha link: none when blank', str_contains(Tokens::scheduleHtml($regular), '<a '), FALSE);
+
+  // Parshah summaries.
+  $short = fn(string $name) => Summaries::entry($name)['short'];
+  $first = fn(string $name) => Summaries::entry($name)['paragraphs'][0];
+  $values = Tokens::values($regular);
+  check('summary: regular week', [$regular['portions'], $values['parsha_reading'], $values['parsha_summary_short']], [['Bereshit'], 'Genesis 1:1–6:8', $short('Bereshit')]);
+  check('summary: paragraphs in plain text', str_starts_with($values['parsha_summary'], $first('Bereshit') . "\n\n"), TRUE);
+  check('summary: HTML paragraphs', str_starts_with(Summaries::html(Summaries::forWeek($regular)), '<div class="parsha-summary"><p>' . htmlspecialchars($first('Bereshit'), ENT_QUOTES) . '</p><p>'), TRUE);
+
+  $shekalim = week('shekalim-2027-03-01', '2027-03-05', '2027-03-01 10:00');
+  $values = Tokens::values($shekalim);
+  check('summary: special Shabbat found', [$shekalim['parsha'], $shekalim['portions'], $shekalim['special']], ['Vayakhel', ['Vayakhel'], ['Shabbat Shekalim']]);
+  check('summary: special Shabbat follows the portion', [$values['parsha_reading'], $values['parsha_summary_short']], [Summaries::entry('Vayakhel')['reading'], $short('Vayakhel') . ' ' . $short('Shabbat Shekalim')]);
+  check('summary: special Shabbat paragraphs last', str_ends_with($values['parsha_summary'], implode("\n\n", Summaries::entry('Shabbat Shekalim')['paragraphs'])), TRUE);
+  check('summary: special Shabbat is not the holiday name', $shekalim['holiday'], NULL);
+
+  $ashkenazi = week('shekalim-ashkenazi-2027-03-01', '2027-03-05', '2027-03-01 10:00');
+  check('summary: found by English name whatever the display style', [$ashkenazi['parsha'], $ashkenazi['portions'], $ashkenazi['special'], Tokens::values($ashkenazi)['parsha_summary_short']], ['Vayakhel', ['Vayakhel'], ['Shabbat Shekalim'], $short('Vayakhel') . ' ' . $short('Shabbat Shekalim')]);
+
+  $double = week('chukatbalak-2027-07-12', '2027-07-16', '2027-07-12 10:00');
+  $values = Tokens::values($double);
+  check('summary: double portion', [$double['portions'], $values['parsha_reading'], $values['parsha_summary_short']], [
+    ['Chukat-Balak'], Summaries::entry('Chukat')['reading'] . '; ' . Summaries::entry('Balak')['reading'], $short('Chukat') . ' ' . $short('Balak'),
+  ]);
+  check('summary: hyphenated single portion', count(Summaries::find('Lech-Lecha')), 1);
+  check('summary: double portion with a missing part', Summaries::find('Bereshit-Nothing'), []);
+
+  check('summary: Yom Tov readings', [$pesach['portions'], $rh['portions']], [['Pesach Chol HaMoed'], ['Rosh Hashana']]);
+
+  // Vezot Haberakhah, read on Simchat Torah, in the week Simchat Torah falls.
+  $shmini = week('shminiatzeret-2026-09-28', '2026-10-02', '2026-09-28 10:00');
+  check('Simchat Torah on Sunday: in place of the Shmini Atzeret reading', [$shmini['parsha'], $shmini['portions'], Tokens::values($shmini)['parsha_reading']], ['Shmini Atzeret', ['Vezot Haberakhah'], 'Deuteronomy 33:1–34:12']);
+  $friday = week('simchattorah-friday-2028-10-09', '2028-10-13', '2028-10-09 10:00');
+  check('Simchat Torah on Friday: before Bereshit', [$friday['parsha'], $friday['portions'], Tokens::values($friday)['parsha_summary_short']], ['Bereshit', ['Vezot Haberakhah', 'Bereshit'], $short('Vezot Haberakhah') . ' ' . $short('Bereshit')]);
+  check('Simchat Torah over (the next day): Bereshit alone', week('simchattorah-friday-2028-10-09', '2028-10-13', '2028-10-14 10:00')['portions'], ['Bereshit']);
+  check('Simchat Torah next week: not yet', week('shminiatzeret-2026-09-28', '2026-10-02', '2026-09-28 10:00')['portions'] !== week('regular-2026-10-05', '2026-10-09', '2026-10-05 10:00')['portions'], TRUE);
+  $israel = week('jerusalem-shminiatzeret-2026-09-28', '2026-10-02', '2026-09-28 10:00', [], 'Asia/Jerusalem');
+  check('Israel: Simchat Torah is Shmini Atzeret', [$israel['parsha'], $israel['portions']], ['Shmini Atzeret', ['Vezot Haberakhah']]);
+  check('summary: Yom Tov short', Tokens::values($pesach)['parsha_summary_short'], $short('Pesach Chol HaMoed'));
+  check('summary: holiday reading names', array_map([Calendar::class, 'holidayReading'], ["Sukkot IV (CH''M)", 'Pesach III (CH’’M)', 'Rosh Hashana 5788', 'Pesach VII', NULL]), ['Sukkot Chol HaMoed', 'Pesach Chol HaMoed', 'Rosh Hashana', 'Pesach VII', NULL]);
+  check('summary: none without a week', Tokens::values(NULL)['parsha_summary'], '');
+
+  $parsed = Summaries::parse("<!--\n## Not this\n-->\nignored\n## One\nReading: Genesis 1:1\nShort: In short.\n\nFirst\nline.\n\n\nSecond.\n## Two\nOnly.");
+  check('summary: file format', $parsed, [
+    ['name' => 'One', 'reading' => 'Genesis 1:1', 'short' => 'In short.', 'paragraphs' => ['First line.', 'Second.']],
+    ['name' => 'Two', 'reading' => '', 'short' => '', 'paragraphs' => ['Only.']],
+  ]);
+  $incomplete = array_filter(Summaries::entries(), fn($e) => $e['reading'] === '' || $e['short'] === '' || !$e['paragraphs']);
+  check('summary: every entry has a reading, a short version and paragraphs', array_keys($incomplete), []);
 
   check('readable holiday portions', array_map([Calendar::class, 'readableHoliday'], [
     'Rosh Hashana 5787', 'Rosh Hashana II', 'Sukkot I', 'Sukkos I', 'Sukkot III (CH’’M)', "Sukkos IV (CH''M)",

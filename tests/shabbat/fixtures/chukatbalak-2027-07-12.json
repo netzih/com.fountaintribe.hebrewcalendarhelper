@@ -1,0 +1,48 @@
+{
+ "title": "Hebcal Richmond July 2027",
+ "date": "2026-11-06T18:49:12.285Z",
+ "version": "6.14.7-4.2.3",
+ "location": {
+  "title": "Richmond, Virginia, USA",
+  "city": "Richmond",
+  "tzid": "America/New_York",
+  "latitude": 37.55376,
+  "longitude": -77.46026,
+  "cc": "US",
+  "country": "United States",
+  "elevation": 68,
+  "admin1": "Virginia",
+  "asciiname": "Richmond",
+  "geo": "geoname",
+  "geonameid": 4781708
+ },
+ "range": {
+  "start": "2027-07-16",
+  "end": "2027-07-17"
+ },
+ "items": [
+  {
+   "title": "Candle lighting: 8:12pm",
+   "date": "2027-07-16T20:12:00-04:00",
+   "category": "candles",
+   "title_orig": "Candle lighting",
+   "hebrew": "\u05d4\u05d3\u05dc\u05e7\u05ea \u05e0\u05e8\u05d5\u05ea",
+   "memo": "Parashat Chukat-Balak"
+  },
+  {
+   "title": "Parashat Chukat-Balak",
+   "date": "2027-07-17",
+   "hdate": "12 Tamuz 5787",
+   "category": "parashat",
+   "hebrew": "\u05e4\u05e8\u05e9\u05ea \u05d7\u05d5\u05e7\u05ea\u05be\u05d1\u05dc\u05e7",
+   "link": "https://hebcal.com/s/5787/39d?us=js&um=api"
+  },
+  {
+   "title": "Havdalah: 9:15pm",
+   "date": "2027-07-17T21:15:00-04:00",
+   "category": "havdalah",
+   "title_orig": "Havdalah",
+   "hebrew": "\u05d4\u05d1\u05d3\u05dc\u05d4"
+  }
+ ]
+}

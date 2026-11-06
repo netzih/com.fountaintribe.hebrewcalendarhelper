@@ -16,6 +16,9 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * - {shabbat.time1} .. {shabbat.time5}: one line each, also split into _label, _date and
  *   _time for separate styling. Unused ones are blank.
  *
+ * {shabbat.parsha_summary}, {shabbat.parsha_summary_short} and {shabbat.parsha_reading} give
+ * that Shabbat's Torah reading in brief, from the summaries in the parsha/ folder.
+ *
  * Registered as a service in hebrewcalendarhelper_civicrm_container().
  */
 class Tokens implements EventSubscriberInterface {
@@ -47,6 +50,9 @@ class Tokens implements EventSubscriberInterface {
       'ends_date' => E::ts('Shabbat: Shabbat ends date'),
       'ends_time' => E::ts('Shabbat: Shabbat ends time'),
       'parsha' => E::ts('Shabbat: Torah portion'),
+      'parsha_reading' => E::ts('Shabbat: Torah portion verses'),
+      'parsha_summary_short' => E::ts('Shabbat: Torah portion in a sentence or two'),
+      'parsha_summary' => E::ts('Shabbat: Torah portion summary (block)'),
     ];
     for ($n = 1; $n <= self::SLOTS; $n++) {
       $labels["time$n"] = E::ts('Shabbat: Time %1 (whole line)', [1 => $n]);
@@ -72,12 +78,14 @@ class Tokens implements EventSubscriberInterface {
     $week = Calendar::current();
     $values = self::values($week);
     $scheduleHtml = self::scheduleHtml($week);
+    $summaryHtml = Summaries::html(Summaries::forWeek($week));
     foreach ($e->getRows() as $row) {
       $row->format('text/plain');
       foreach ($values as $field => $value) {
         $row->tokens(self::ENTITY, $field, $value);
       }
       $row->format('text/html')->tokens(self::ENTITY, 'schedule', $scheduleHtml);
+      $row->format('text/html')->tokens(self::ENTITY, 'parsha_summary', $summaryHtml);
     }
   }
 
@@ -92,6 +100,10 @@ class Tokens implements EventSubscriberInterface {
       'parsha' => (string) ($week['parsha'] ?? ''),
       'holiday' => (string) ($week['holiday'] ?? ''),
     ];
+    $summary = Summaries::forWeek($week);
+    $values['parsha_reading'] = $summary['reading'] ?? '';
+    $values['parsha_summary_short'] = $summary['short'] ?? '';
+    $values['parsha_summary'] = implode("\n\n", $summary['paragraphs'] ?? []);
     foreach (['candle_lighting' => 'candles', 'ends' => 'ends'] as $token => $key) {
       $time = $week[$key] ?? NULL;
       $values[$token . '_date'] = $time ? self::date($time) : '';

@@ -78,6 +78,10 @@ class SettingsPage {
     if (!$box) {
       return $html;
     }
+    if ($values['parsha_summary_short'] !== '') {
+      $html .= '<p><strong>{shabbat.parsha_summary_short}:</strong> ' . $h($values['parsha_summary_short'])
+        . ' <em>(' . $h($values['parsha_reading']) . ')</em></p>';
+    }
 
     $title = $now
       ? E::ts('The week of %1, as a mailing sent that morning would show it ({shabbat.schedule}):', [1 => $h($now->format('l, F j, Y'))])
