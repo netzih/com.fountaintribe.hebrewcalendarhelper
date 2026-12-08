@@ -65,6 +65,12 @@ class Calendar {
    * - candles, ends, parsha: the Shabbat that starts on $friday. Shabbat ends at Saturday's
    *   havdalah or, when Yom Tov follows, at Saturday night's candle lighting. With no weekly
    *   portion (Yom Tov, Chol HaMoed) parsha is the day's holiday name.
+   * - portions: the readings to summarize, by Hebcal's English (Sephardic) name whatever the
+   *   display language: ['Vayakhel-Pekudei'], ['Pesach Chol HaMoed'], ['Rosh Hashana']. When
+   *   Simchat Torah falls in the schedule, Vezot Haberakhah, read that day, comes first, in
+   *   place of a Yom Tov or Chol HaMoed reading on Shabbat.
+   * - special: the special Shabbatot that Shabbat is, by Hebcal's English name, such as
+   *   ['Shabbat Shekalim'].
    * - schedule: every candle lighting and end of Shabbat or Yom Tov from $now through the
    *   end of that Shabbat, or of the Yom Tov joined to it. Each entry is
    *   ['kind' => 'candles'|'candles_after'|'ends', 'names' => ['Pesach'], 'time' => DateTime].
@@ -83,8 +89,13 @@ class Calendar {
    */
   public static function parse(array $response, string $friday, ?\DateTimeInterface $now = NULL, array $overrides = []): array {
     $saturday = (new \DateTimeImmutable($friday))->modify('+1 day')->format('Y-m-d');
-    $week = ['candles' => NULL, 'ends' => NULL, 'parsha' => NULL, 'schedule' => [], 'holiday' => NULL, 'until' => NULL];
+    $week = ['candles' => NULL, 'ends' => NULL, 'parsha' => NULL, 'portions' => [], 'special' => [], 'schedule' => [], 'holiday' => NULL, 'until' => NULL];
     $saturdayHoliday = NULL;
+    $saturdayHolidayEnglish = NULL;
+    $portion = NULL;
+    // The day Vezot Haberakhah is read: Simchat Torah, which in Israel is Shmini Atzeret.
+    $simchatTorah = NULL;
+    $simchatTorahName = ($response['location']['cc'] ?? '') === 'IL' ? 'Shmini Atzeret' : 'Simchat Torah';
 
     // Yom Tov names by date, for labelling what each candle lighting starts and each end ends.
     $yomTov = [];
@@ -93,21 +104,34 @@ class Calendar {
       $date = (string) ($item['date'] ?? '');
       $day = substr($date, 0, 10);
       $category = $item['category'] ?? '';
+      // Hebcal gives the English (Sephardic) name as title_orig when title is in another style.
+      $english = (string) ($item['title_orig'] ?? $item['title'] ?? '');
       if ($category === 'holiday' && !empty($item['yomtov'])) {
         $yomTov[$day][] = self::respell(self::holidayName((string) $item['title']), $overrides);
       }
-      if ($category === 'holiday' && $day === $saturday && $saturdayHoliday === NULL) {
-        $saturdayHoliday = (string) $item['title'];
+      if ($category === 'holiday' && $english === $simchatTorahName) {
+        $simchatTorah = $day;
+      }
+      if ($category === 'holiday' && $day === $saturday) {
+        if (($item['subcat'] ?? '') === 'shabbat') {
+          $week['special'][] = $english;
+        }
+        elseif ($saturdayHoliday === NULL) {
+          $saturdayHoliday = (string) $item['title'];
+          $saturdayHolidayEnglish = $english;
+        }
       }
       if ($category === 'parashat' && $day === $saturday) {
         // "Parashat Bereshit", "Parshas Noach", "פָּרָשַׁת נֹחַ": drop the first word.
         $week['parsha'] = preg_replace('/^\S+\s+/u', '', (string) $item['title']);
+        $portion = preg_replace('/^\S+\s+/u', '', $english);
       }
       if (in_array($category, ['candles', 'havdalah'], TRUE) && strlen($date) > 10) {
         $times[] = [$category, $day, new \DateTimeImmutable($date)];
       }
     }
     $week['parsha'] = self::respell($week['parsha'] ?? self::readableHoliday($saturdayHoliday), $overrides);
+    $saturdayReading = $portion ?? self::holidayReading($saturdayHolidayEnglish);
 
     foreach ($times as [$category, $day, $time]) {
       if ($category === 'candles' && $day === $friday && $week['candles'] === NULL) {
@@ -145,6 +169,19 @@ class Calendar {
       }
     }
     $week['holiday'] = $holidays ? implode(' & ', array_unique($holidays)) : NULL;
+
+    $last = ($week['until'] ?? new \DateTimeImmutable($saturday))->format('Y-m-d');
+    $first = $now ? $now->format('Y-m-d') : $friday;
+    if ($simchatTorah !== NULL && $simchatTorah >= $first && $simchatTorah <= $last) {
+      $week['portions'][] = 'Vezot Haberakhah';
+      // Shabbat's own weekly portion (Bereshit) follows; a Yom Tov reading gives way.
+      if ($portion !== NULL) {
+        $week['portions'][] = $portion;
+      }
+    }
+    elseif ($saturdayReading !== NULL) {
+      $week['portions'][] = $saturdayReading;
+    }
     return $week;
   }
 
@@ -176,6 +213,21 @@ class Calendar {
       return "{$m[1]} ({$ordinals['I']})";
     }
     return $title;
+  }
+
+  /**
+   * The name a holiday's Torah reading goes by in the summaries, from Hebcal's English name for
+   * the day: "Pesach III (CH''M)" => "Pesach Chol HaMoed", "Rosh Hashana 5787" =>
+   * "Rosh Hashana", "Sukkot I" => "Sukkot I".
+   */
+  public static function holidayReading(?string $title): ?string {
+    if ($title === NULL) {
+      return NULL;
+    }
+    if (preg_match("/\(CH['\x{2019}]{2}M\)/u", $title)) {
+      return self::holidayName($title) . ' Chol HaMoed';
+    }
+    return preg_replace('/\s+\d{4}$/u', '', $title);
   }
 
   /**
@@ -251,6 +303,8 @@ class Calendar {
       'v' => 1,
       'maj' => 'on',
       's' => 'on',
+      // Special Shabbatot (Shekalim, Zachor, ...), for the Parshah summaries.
+      'ss' => 'on',
       'c' => 'on',
       'start' => min($now->format('Y-m-d'), $friday->format('Y-m-d')),
       // Yom Tov after Shabbat can run to Monday night.

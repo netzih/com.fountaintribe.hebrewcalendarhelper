@@ -1,0 +1,106 @@
+{
+ "title": "Hebcal Jerusalem 2026",
+ "date": "2026-11-06T18:52:42.385Z",
+ "version": "6.14.7-4.2.3",
+ "location": {
+  "title": "Jerusalem, Israel",
+  "city": "Jerusalem",
+  "tzid": "Asia/Jerusalem",
+  "latitude": 31.76904,
+  "longitude": 35.21633,
+  "cc": "IL",
+  "country": "Israel",
+  "elevation": 786,
+  "admin1": "Jerusalem",
+  "asciiname": "Jerusalem",
+  "geo": "geoname",
+  "geonameid": 281184
+ },
+ "range": {
+  "start": "2026-09-28",
+  "end": "2026-10-03"
+ },
+ "items": [
+  {
+   "title": "Sukkot III (CH\u2019\u2019M)",
+   "date": "2026-09-28",
+   "hdate": "17 Tishrei 5787",
+   "category": "holiday",
+   "subcat": "major",
+   "title_orig": "Sukkot III (CH''M)",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d2\u05f3 (\u05d7\u05d5\u05d4\u05f4\u05de)",
+   "link": "https://hebcal.com/h/sukkot-2026?i=on&us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Sukkot IV (CH\u2019\u2019M)",
+   "date": "2026-09-29",
+   "hdate": "18 Tishrei 5787",
+   "category": "holiday",
+   "subcat": "major",
+   "title_orig": "Sukkot IV (CH''M)",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d3\u05f3 (\u05d7\u05d5\u05d4\u05f4\u05de)",
+   "link": "https://hebcal.com/h/sukkot-2026?i=on&us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Sukkot V (CH\u2019\u2019M)",
+   "date": "2026-09-30",
+   "hdate": "19 Tishrei 5787",
+   "category": "holiday",
+   "subcat": "major",
+   "title_orig": "Sukkot V (CH''M)",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d4\u05f3 (\u05d7\u05d5\u05d4\u05f4\u05de)",
+   "link": "https://hebcal.com/h/sukkot-2026?i=on&us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Sukkot VI (CH\u2019\u2019M)",
+   "date": "2026-10-01",
+   "hdate": "20 Tishrei 5787",
+   "category": "holiday",
+   "subcat": "major",
+   "title_orig": "Sukkot VI (CH''M)",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d5\u05f3 (\u05d7\u05d5\u05d4\u05f4\u05de)",
+   "link": "https://hebcal.com/h/sukkot-2026?i=on&us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Sukkot VII (Hoshana Raba)",
+   "date": "2026-10-02",
+   "hdate": "21 Tishrei 5787",
+   "category": "holiday",
+   "subcat": "major",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d6\u05f3 (\u05d4\u05d5\u05e9\u05e2\u05e0\u05d0 \u05e8\u05d1\u05d4)",
+   "link": "https://hebcal.com/h/sukkot-2026?i=on&us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Candle lighting: 17:43",
+   "date": "2026-10-02T17:43:00+03:00",
+   "category": "candles",
+   "title_orig": "Candle lighting",
+   "hebrew": "\u05d4\u05d3\u05dc\u05e7\u05ea \u05e0\u05e8\u05d5\u05ea",
+   "memo": "Sukkot VII (Hoshana Raba)"
+  },
+  {
+   "title": "Shmini Atzeret",
+   "date": "2026-10-03",
+   "hdate": "22 Tishrei 5787",
+   "category": "holiday",
+   "subcat": "major",
+   "yomtov": true,
+   "hebrew": "\u05e9\u05de\u05d9\u05e0\u05d9 \u05e2\u05e6\u05e8\u05ea",
+   "link": "https://hebcal.com/h/shmini-atzeret-2026?i=on&us=js&um=api",
+   "memo": "Eighth Day of Assembly. Immediately following Sukkot, it is observed as a separate holiday in the Diaspora and is combined with Simchat Torah in Israel"
+  },
+  {
+   "title": "Havdalah: 18:58",
+   "date": "2026-10-03T18:58:00+03:00",
+   "category": "havdalah",
+   "title_orig": "Havdalah",
+   "hebrew": "\u05d4\u05d1\u05d3\u05dc\u05d4",
+   "memo": "Shmini Atzeret"
+  }
+ ]
+}

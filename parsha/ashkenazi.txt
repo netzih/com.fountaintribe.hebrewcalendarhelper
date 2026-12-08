@@ -1,0 +1,39 @@
+# Ashkenazi spellings for the Parshah summaries, used when the Shabbat settings use Ashkenazi
+# transliteration. The summaries are written with Sephardic spellings; each line below is
+# "Sephardic = Ashkenazi". Only whole words are replaced, and capitals matter, so a word that
+# appears both capitalized and not needs two lines. Hebcal's Ashkenazi names are the model:
+# a tav without a dagesh is "s" (Shabbos, Sukkos, Toldos).
+
+Shabbat = Shabbos
+Shabbatot = Shabbosos
+Sukkot = Sukkos
+Shavuot = Shavuos
+Simchat = Simchas
+Atzeret = Atzeres
+
+Bereishit = Bereishis
+Toldot = Toldos
+Shemot = Shemos
+Yitro = Yisro
+Ki Tisa = Ki Sisa
+Acharei Mot = Acharei Mos
+Bechukotai = Bechukosai
+Behaalotecha = Behaaloscha
+Chukat = Chukas
+Matot = Matos
+Va'etchanan = Va'eschanan
+Ki Teitzei = Ki Seitzei
+Ki Tavo = Ki Savo
+Vezot Haberachah = Vezos Haberachah
+
+Osnat = Osnas
+Kehot = Kehos
+Datan = Dasan
+Rechovot = Rechovos
+
+Tzaraat = Tzaraas
+tzaraat = tzaraas
+kashrut = kashrus
+korbanot = korbanos
+mitzvot = mitzvos
+tzitzit = tzitzis

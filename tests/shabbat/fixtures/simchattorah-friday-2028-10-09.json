@@ -1,0 +1,118 @@
+{
+ "title": "Hebcal Richmond October 2028",
+ "date": "2026-11-06T18:52:42.168Z",
+ "version": "6.14.7-4.2.3",
+ "location": {
+  "title": "Richmond, Virginia, USA",
+  "city": "Richmond",
+  "tzid": "America/New_York",
+  "latitude": 37.55376,
+  "longitude": -77.46026,
+  "cc": "US",
+  "country": "United States",
+  "elevation": 68,
+  "admin1": "Virginia",
+  "asciiname": "Richmond",
+  "geo": "geoname",
+  "geonameid": 4781708
+ },
+ "range": {
+  "start": "2028-10-09",
+  "end": "2028-10-14"
+ },
+ "items": [
+  {
+   "title": "Sukkot V (CH\u2019\u2019M)",
+   "date": "2028-10-09",
+   "hdate": "19 Tishrei 5789",
+   "category": "holiday",
+   "subcat": "major",
+   "title_orig": "Sukkot V (CH''M)",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d4\u05f3 (\u05d7\u05d5\u05d4\u05f4\u05de)",
+   "link": "https://hebcal.com/h/sukkot-2028?us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Sukkot VI (CH\u2019\u2019M)",
+   "date": "2028-10-10",
+   "hdate": "20 Tishrei 5789",
+   "category": "holiday",
+   "subcat": "major",
+   "title_orig": "Sukkot VI (CH''M)",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d5\u05f3 (\u05d7\u05d5\u05d4\u05f4\u05de)",
+   "link": "https://hebcal.com/h/sukkot-2028?us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Sukkot VII (Hoshana Raba)",
+   "date": "2028-10-11",
+   "hdate": "21 Tishrei 5789",
+   "category": "holiday",
+   "subcat": "major",
+   "hebrew": "\u05e1\u05d5\u05db\u05d5\u05ea \u05d6\u05f3 (\u05d4\u05d5\u05e9\u05e2\u05e0\u05d0 \u05e8\u05d1\u05d4)",
+   "link": "https://hebcal.com/h/sukkot-2028?us=js&um=api",
+   "memo": "Feast of Booths. Also called the Feast of Tabernacles, the seven-day holiday is one of the Three Pilgrimage Festivals (Hebrew: \u05e9\u05dc\u05d5\u05e9 \u05e8\u05d2\u05dc\u05d9\u05dd, shalosh regalim)"
+  },
+  {
+   "title": "Candle lighting: 6:19pm",
+   "date": "2028-10-11T18:19:00-04:00",
+   "category": "candles",
+   "title_orig": "Candle lighting",
+   "hebrew": "\u05d4\u05d3\u05dc\u05e7\u05ea \u05e0\u05e8\u05d5\u05ea",
+   "memo": "Sukkot VII (Hoshana Raba)"
+  },
+  {
+   "title": "Shmini Atzeret",
+   "date": "2028-10-12",
+   "hdate": "22 Tishrei 5789",
+   "category": "holiday",
+   "subcat": "major",
+   "yomtov": true,
+   "hebrew": "\u05e9\u05de\u05d9\u05e0\u05d9 \u05e2\u05e6\u05e8\u05ea",
+   "link": "https://hebcal.com/h/shmini-atzeret-2028?us=js&um=api",
+   "memo": "Eighth Day of Assembly. Immediately following Sukkot, it is observed as a separate holiday in the Diaspora and is combined with Simchat Torah in Israel"
+  },
+  {
+   "title": "Candle lighting: 7:15pm",
+   "date": "2028-10-12T19:15:00-04:00",
+   "category": "candles",
+   "title_orig": "Candle lighting",
+   "hebrew": "\u05d4\u05d3\u05dc\u05e7\u05ea \u05e0\u05e8\u05d5\u05ea",
+   "memo": "Shmini Atzeret"
+  },
+  {
+   "title": "Simchat Torah",
+   "date": "2028-10-13",
+   "hdate": "23 Tishrei 5789",
+   "category": "holiday",
+   "subcat": "major",
+   "yomtov": true,
+   "hebrew": "\u05e9\u05de\u05d7\u05ea \u05ea\u05d5\u05e8\u05d4",
+   "link": "https://hebcal.com/h/simchat-torah-2028?us=js&um=api",
+   "memo": "Day of Celebrating the Torah. Celebration marking the conclusion of the annual cycle of public Torah readings, and the beginning of a new cycle"
+  },
+  {
+   "title": "Candle lighting: 6:16pm",
+   "date": "2028-10-13T18:16:00-04:00",
+   "category": "candles",
+   "title_orig": "Candle lighting",
+   "hebrew": "\u05d4\u05d3\u05dc\u05e7\u05ea \u05e0\u05e8\u05d5\u05ea",
+   "memo": "Simchat Torah"
+  },
+  {
+   "title": "Parashat Bereshit",
+   "date": "2028-10-14",
+   "hdate": "24 Tishrei 5789",
+   "category": "parashat",
+   "hebrew": "\u05e4\u05e8\u05e9\u05ea \u05d1\u05e8\u05d0\u05e9\u05d9\u05ea",
+   "link": "https://hebcal.com/s/5789/1?us=js&um=api"
+  },
+  {
+   "title": "Havdalah: 7:12pm",
+   "date": "2028-10-14T19:12:00-04:00",
+   "category": "havdalah",
+   "title_orig": "Havdalah",
+   "hebrew": "\u05d4\u05d1\u05d3\u05dc\u05d4"
+  }
+ ]
+}
