@@ -37,6 +37,17 @@ function hebrewcalendarhelper_civicrm_container(\Symfony\Component\DependencyInj
 }
 
 /**
+ * Implements hook_civicrm_scanClasses().
+ *
+ * Lists the APIv4 Yahrzeit entity for the class scanner, so CiviCRM 6.x does not report it under
+ * "APIv4 Entities using Legacy Entity Scanner". This names the class instead of adding the
+ * scan-classes mixin, which would load the legacy custom search too (see the container hook above).
+ */
+function hebrewcalendarhelper_civicrm_scanClasses(array &$classes): void {
+  $classes[] = \Civi\Api4\Yahrzeit::class;
+}
+
+/**
  * Implements hook_civicrm_preProcess().
  */
 function hebrewcalendarhelper_civicrm_preProcess($formName, &$form) {
